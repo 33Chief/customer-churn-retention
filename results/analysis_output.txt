@@ -1,0 +1,118 @@
+--- Q1. What is moving monthly recurring revenue (MRR)?
+ quarter |  new_mrr  | returned | upgraded | downgraded |  churned  | net_change | mrr_at_end 
+---------+-----------+----------+----------+------------+-----------+------------+------------
+ 2024 Q1 |  55185.00 |    29.00 |   880.00 |            |  -2211.00 |   53883.00 |   53883.00
+ 2024 Q2 |  74863.00 |    29.00 |  3060.00 |   -1300.00 |  -9374.00 |   67278.00 |  121161.00
+ 2024 Q3 |  86649.00 |   145.00 |  4750.00 |   -1900.00 | -16462.00 |   73182.00 |  194343.00
+ 2024 Q4 |  93266.00 |  1029.00 |  6390.00 |   -2360.00 | -19707.00 |   78618.00 |  272961.00
+ 2025 Q1 | 100716.00 |  1697.00 |  9980.00 |   -3200.00 | -34309.00 |   74884.00 |  347845.00
+ 2025 Q2 | 104237.00 |  2549.00 | 11790.00 |   -4390.00 | -36769.00 |   77417.00 |  425262.00
+ 2025 Q3 | 113343.00 |  1842.00 | 16230.00 |   -6670.00 | -44594.00 |   80151.00 |  505413.00
+ 2025 Q4 | 116433.00 |  2691.00 | 17770.00 |   -8840.00 | -50083.00 |   77971.00 |  583384.00
+(8 rows)
+
+--- Q2. When do customers leave?
+ month_no | at_risk | left_this_month | churn_pct | still_customers_pct 
+----------+---------+-----------------+-----------+---------------------
+        1 |    7584 |             530 |       7.0 |                93.0
+        2 |    6679 |             432 |       6.5 |                87.0
+        3 |    5858 |             368 |       6.3 |                81.5
+        4 |    5190 |             204 |       3.9 |                78.3
+        5 |    4663 |             178 |       3.8 |                75.3
+        6 |    4198 |             147 |       3.5 |                72.7
+        7 |    3728 |             135 |       3.6 |                70.1
+        8 |    3337 |             118 |       3.5 |                67.6
+        9 |    2985 |             106 |       3.6 |                65.2
+       10 |    2646 |              82 |       3.1 |                63.2
+       11 |    2349 |              75 |       3.2 |                61.2
+       12 |    2025 |             201 |       9.9 |                55.1
+       13 |    1656 |              58 |       3.5 |                53.2
+       14 |    1415 |              48 |       3.4 |                51.3
+       15 |    1185 |              33 |       2.8 |                49.9
+(15 rows)
+
+--- Q3. Are newer customers staying longer? (percent still active)
+ signup_quarter | customers | month_1 | month_3 | month_6 | month_9 | month_12 
+----------------+-----------+---------+---------+---------+---------+----------
+ 2024 Q1        |       613 |    93.8 |    82.9 |    73.9 |    66.6 |     53.7
+ 2024 Q2        |       816 |    93.5 |    81.0 |    73.2 |    65.8 |     56.9
+ 2024 Q3        |       911 |    93.3 |    79.5 |    70.1 |    62.5 |     53.5
+ 2024 Q4        |      1009 |    93.5 |    82.0 |    73.3 |    65.1 |         
+ 2025 Q1        |      1040 |    93.9 |    83.8 |    74.0 |    67.2 |         
+ 2025 Q2        |      1164 |    91.8 |    80.7 |    72.2 |         |         
+ 2025 Q3        |      1175 |    92.4 |    81.6 |         |         |         
+ 2025 Q4        |      1272 |         |         |         |         |         
+(8 rows)
+
+--- Q4. Does finishing setup matter? (monthly contracts, first 90 days)
+   plan   | customers | finished_setup_pct | early_churn_finished | early_churn_skipped 
+----------+-----------+--------------------+----------------------+---------------------
+ Team     |      1707 |               62.5 |                 14.3 |                28.0
+ Business |       520 |               63.7 |                  8.8 |                15.9
+ Starter  |      2967 |               62.4 |                 18.6 |                40.8
+          |      5194 |               62.6 |                 16.2 |                34.1
+(4 rows)
+
+--- Q5. Which plans and contracts lose the most?
+   plan   | contract | churned | monthly_churn_pct | mrr_lost | pct_of_mrr_lost 
+----------+----------+---------+-------------------+----------+-----------------
+ Starter  | Annual   |     110 |              2.62 |     3190 |             1.5
+ Starter  | Monthly  |    1631 |              6.90 |    47299 |            22.1
+ Team     | Annual   |     147 |              2.03 |    14553 |             6.8
+ Team     | Monthly  |     748 |              4.81 |    74052 |            34.6
+ Business | Annual   |      98 |              1.76 |    29302 |            13.7
+ Business | Monthly  |     153 |              3.02 |    45747 |            21.4
+(6 rows)
+
+--- Q6. Which channels bring customers who stay?
+   channel   | customers | monthly_churn_pct | best_rank 
+-------------+-----------+-------------------+-----------
+ Partner     |      1233 |              3.34 |         1
+ Organic     |      2996 |              4.28 |         2
+ Paid Search |      2153 |              4.96 |         3
+ Promo       |      1618 |              6.53 |         4
+(4 rows)
+
+--- Q7. Why do customers leave?
+     cancel_reason      | cancellations | pct_of_total | mrr_lost | pct_of_mrr_lost 
+------------------------+---------------+--------------+----------+-----------------
+ Not using it           |           848 |         29.0 | 55102.00 |            24.7
+ Payment failed         |           674 |         23.1 | 72536.00 |            32.5
+ Too expensive          |           654 |         22.4 | 44026.00 |            19.7
+ Missing features       |           386 |         13.2 | 26914.00 |            12.0
+ Switched to competitor |           362 |         12.4 | 24838.00 |            11.1
+(5 rows)
+
+--- Q8. Can we spot customers before they leave? Test it against the past
+ risk_tier | customers_scored | pct_of_customers | left_within_60_days | left_pct | pct_of_all_churn 
+-----------+------------------+------------------+---------------------+----------+------------------
+ High      |              757 |              5.0 |                 350 |     46.2 |             26.9
+ Medium    |             1387 |              9.1 |                 253 |     18.2 |             19.4
+ Low       |            13119 |             86.0 |                 698 |      5.3 |             53.7
+(3 rows)
+
+--- Q8b. Is the score steady from one date to the next?
+ score_date | high_risk_customers | high_left_pct | low_left_pct 
+------------+---------------------+---------------+--------------
+ 2025-01-31 |                 133 |          48.1 |          6.6
+ 2025-04-30 |                 160 |          49.4 |          4.8
+ 2025-07-31 |                 214 |          44.4 |          5.0
+ 2025-10-31 |                 250 |          44.8 |          5.2
+(4 rows)
+
+--- Q9. Who is at risk right now?
+ risk_tier | customers |    mrr    | pct_of_mrr | usage_drop | payment_failed | no_setup 
+-----------+-----------+-----------+------------+------------+----------------+----------
+ High      |       241 |  22159.00 |        3.8 |        200 |             44 |       14
+ Medium    |       403 |  38757.00 |        6.6 |         35 |             14 |      354
+ Low       |      4572 | 522468.00 |       89.6 |          0 |              0 |      105
+(3 rows)
+
+--- Q10. Which customers are worth a retention offer?
+ risk_tier | customers | expected_to_leave_pct | offer_cost | value_if_all_saved | break_even_save_pct |        verdict        
+-----------+-----------+-----------------------+------------+--------------------+---------------------+-----------------------
+ High      |       197 |                  41.9 |      10646 |              35654 |                29.9 | Worth testing
+ Medium    |       389 |                  16.2 |      21913 |              28409 |                77.1 | Must save over 1 in 3
+ Low       |      4572 |                   5.3 |     313481 |             133431 |               234.9 | Loses money
+(3 rows)
+
